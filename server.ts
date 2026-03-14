@@ -10,9 +10,17 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  // API routes go here
-  app.get("/api/health", (req, res) => {
-    res.json({ status: "ok" });
+  app.use(express.json());
+
+  // API routes
+  app.post("/api/chat", async (req, res) => {
+    const { default: handler } = await import("./api/chat.js");
+    await handler(req as any, res as any);
+  });
+
+  app.get("/api/health", async (req, res) => {
+    const { default: handler } = await import("./api/health.js");
+    await handler(req as any, res as any);
   });
 
   // Vite middleware for development

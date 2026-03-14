@@ -1,4 +1,4 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
+import { Request, Response } from 'express';
 import { GoogleGenAI } from "@google/genai";
 import { GUEST_LIST } from "../src/constants";
 
@@ -29,7 +29,7 @@ NEW FLOW:
 11. If they ask about other things, try to be helpful but always steer back to the wedding celebration.
 `;
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: Request, res: Response) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
